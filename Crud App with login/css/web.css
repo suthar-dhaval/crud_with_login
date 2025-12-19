@@ -1,0 +1,255 @@
+:root {
+  --sidebar-width: 250px;
+  --main-bg: #f6efe7;
+  /* Cream */
+  --primary: #5d4037;
+  /* Coffee Brown */
+  --secondary: #8d6e63;
+  /* Soft Brown */
+  --text-dark: #3e2723;
+}
+
+* {
+  font-family: "Poppins", sans-serif !important;
+  letter-spacing: -0.1px;
+  scrollbar-width: thin;
+}
+
+body {
+  background: var(--main-bg);
+  color: var(--text-dark);
+  height: 100%;
+  margin: 0;
+}
+
+/* Navbar / Offcanvas / Buttons */
+.navbar {
+  background: var(--primary) !important;
+  width: 100%;
+}
+
+.navbar .navbar-brand,
+.navbar a,
+.navbar i {
+  color: #fff !important;
+}
+
+.offcanvas,
+.offcanvas-lg {
+  background: var(--secondary) !important;
+}
+
+.offcanvas a {
+  color: #fff !important;
+}
+
+.btn-theme {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+.btn-theme:hover {
+  background: var(--secondary);
+  color: white;
+}
+
+.btn-outline-theme {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline-theme:hover {
+  background: var(--primary);
+  color: white;
+}
+
+#toggle:hover,
+#logoutbtn:hover {
+  background: var(--secondary);
+}
+
+.zoom .modal-dialog {
+  transform: scale(0);
+  transition: transform 1s ease-out;
+}
+
+/* ---------- TABLE: allow wrapping inside cells (so mobile fits) ---------- */
+.table {
+  width: 100%;
+  table-layout: fixed; /* allows columns to take set widths and wrap content */
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+/* Allow text to wrap; break long strings */
+#addmember {
+  height: 40px;
+  width: 180px;
+  font-size: 15px;
+}
+
+/* Icon button sizes */
+.search-icon-btn {
+  width: 44px;
+  height: 38px;
+  padding: 0.35rem;
+}
+
+.add-icon-btn {
+  width: 44px;
+  height: 38px;
+  font-size: 20px;
+  padding: 0.35rem;
+}
+
+/* Table responsive wrapper */
+.table-responsive {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch; /* smooth scroll on mobile */
+}
+
+/* Offcanvas full height on mobile */
+.offcanvas {
+  height: 100vh;
+}
+
+/* Keep sidebar visible on large screens and keep sidebar + main in one row */
+@media (min-width: 992px) {
+  #sidebar {
+    position: sticky !important;
+    top: 56px;
+    flex: 0 0 250px;
+    width: 250px !important;
+    height: 98vh;
+    transform: none !important;
+    visibility: visible !important;
+    z-index: 1020;
+    left: 0;
+    background-color: #212529;
+    color: #fff;
+    padding-top: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  #sidebar .offcanvas-body {
+    height: 100%;
+    overflow: auto;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .container-fluid > .row {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+  }
+
+  #sidebar.closed {
+    transform: translateX(-100%); /* hidden */
+  }
+
+  main {
+    margin: 0 !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .offcanvas-backdrop {
+    display: none !important;
+  }
+}
+
+/* When viewport is medium/smaller, allow controls to wrap neatly */
+@media (max-width: 992px) {
+  .d-flex.gap-2 {
+    gap: 0.5rem;
+  }
+
+  /* Slightly reduce the search input to avoid overflow */
+  .d-flex.gap-2 .form-control {
+    min-width: 140px;
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Let the top controls wrap vertically on narrow screens */
+  .d-flex.gap-2 {
+    flex-wrap: wrap;
+  }
+
+  .d-flex.gap-2 .form-control {
+    flex: 1 1 100%;
+    max-width: 70%;
+    min-width: 0;
+  }
+
+  .d-flex.gap-2 .btn,
+  .d-flex.gap-2 a.btn {
+    flex: 1 1 1 auto;
+    min-width: 2px;
+  }
+}
+
+/* Mobile-specific layout (very narrow devices) */
+@media (max-width: 564px) {
+  /* Prevent sideways scrolling */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  #addIconBtn,
+  #searchIconBtn {
+    max-width: 44px;
+  }
+  .navbar-brand {
+    font-size: 19px;
+  }
+  /* Stack sidebar and main vertically */
+  .container-fluid .row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Remove left margin from main content */
+  main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 10px !important;
+  }
+
+  /* Wrap top bar elements (title, search, buttons) */
+  .d-flex.justify-content-between.align-items-center.mb-3 {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  /* Make search and buttons full width */
+  .d-flex.align-items-center > input.form-control,
+  .d-flex.align-items-center > .btn,
+  .d-flex.align-items-center > a.btn {
+    width: 100% !important;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Table responsive and scrollable if needed */
+  .table {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .offcanvas-start {
+    width: 180px !important;
+  }
+}
+
+/* If your container had inline width (previous files did), ensure it doesn't overflow */
+@media (max-width: 700px) {
+  .container-fluid {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
